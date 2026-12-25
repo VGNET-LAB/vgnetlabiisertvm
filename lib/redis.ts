@@ -11,47 +11,57 @@ const memoryBookmarks = new Map<string, Set<string>>();
 
 let redisClient: Redis | null = null;
 let redisAvailable = false;
-let redisInitialized = false;
+let redisConnectPromise: Promise<boolean> | null = null;
 
-function getRedisClient(): Redis | null {
-  if (redisInitialized) return redisAvailable ? redisClient : null;
-  redisInitialized = true;
+async function ensureRedisReady(): Promise<Redis | null> {
+  if (redisAvailable && redisClient) return redisClient;
 
   const url = process.env.REDIS_URL;
   if (!url && process.env.NODE_ENV === "test") {
     return null;
   }
 
-  try {
-    const client = new Redis(url || "redis://127.0.0.1:6379", {
-      lazyConnect: true,
-      maxRetriesPerRequest: 1,
-      connectTimeout: 400,
-      enableOfflineQueue: false,
-      retryStrategy: () => null,
-    });
+  if (!redisClient) {
+    try {
+      const client = new Redis(url || "redis://127.0.0.1:6379", {
+        lazyConnect: true,
+        maxRetriesPerRequest: 1,
+        connectTimeout: 5000,
+        enableOfflineQueue: false,
+        retryStrategy: () => null,
+      });
 
-    client.on("ready", () => {
-      redisAvailable = true;
-    });
+      client.on("ready", () => {
+        redisAvailable = true;
+      });
 
-    client.on("error", () => {
+      client.on("error", () => {
+        redisAvailable = false;
+      });
+
+      client.on("close", () => {
+        redisAvailable = false;
+      });
+
+      redisClient = client;
+      redisConnectPromise = client
+        .connect()
+        .then(() => {
+          redisAvailable = true;
+          return true;
+        })
+        .catch(() => {
+          redisAvailable = false;
+          return false;
+        });
+    } catch {
       redisAvailable = false;
-    });
+      return null;
+    }
+  }
 
-    client.on("close", () => {
-      redisAvailable = false;
-    });
-
-    redisClient = client;
-    // Attempt non-blocking connect once
-    client.connect().then(() => {
-      redisAvailable = true;
-    }).catch(() => {
-      redisAvailable = false;
-    });
-  } catch {
-    redisAvailable = false;
+  if (redisConnectPromise) {
+    await redisConnectPromise;
   }
 
   return redisAvailable ? redisClient : null;
@@ -81,7 +91,7 @@ function getMemoryCache<T>(key: string): T | null {
 }
 
 export async function getCache<T>(key: string): Promise<T | null> {
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       const raw = await client.get(key);
@@ -97,7 +107,7 @@ export async function getCache<T>(key: string): Promise<T | null> {
 
 export async function setCache<T>(key: string, value: T, ttlSeconds = 300): Promise<void> {
   setMemoryCache(key, value, ttlSeconds);
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       await client.set(key, JSON.stringify(value), "EX", ttlSeconds);
@@ -112,7 +122,7 @@ export async function getOrSetCache<T>(
   ttlSeconds: number,
   fetcher: () => Promise<T> | T
 ): Promise<{ value: T; cached: boolean; backend: "redis" | "memory" | "miss" }> {
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       const raw = await client.get(key);
@@ -141,7 +151,7 @@ export async function deleteCacheByPrefix(prefix: string): Promise<void> {
     }
   }
 
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       let cursor = "0";
@@ -160,7 +170,7 @@ export async function deleteCacheByPrefix(prefix: string): Promise<void> {
 
 export async function getBookmarksFromStore(sessionId: string): Promise<string[]> {
   const redisKey = `vgnet:bookmarks:${sessionId}`;
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       return await client.smembers(redisKey);
@@ -176,7 +186,7 @@ export async function toggleBookmarkInStore(
   itemId: string
 ): Promise<{ bookmarked: boolean; bookmarks: string[] }> {
   const redisKey = `vgnet:bookmarks:${sessionId}`;
-  const client = getRedisClient();
+  const client = await ensureRedisReady();
   if (client && redisAvailable) {
     try {
       const isMember = await client.sismember(redisKey, itemId);
@@ -207,8 +217,8 @@ export async function toggleBookmarkInStore(
   return { bookmarked: !existed, bookmarks: Array.from(set) };
 }
 
-export function getCacheHealth() {
-  getRedisClient();
+export async function getCacheHealth() {
+  await ensureRedisReady();
   return {
     redisConnected: redisAvailable,
     memoryEntries: memoryCache.size,
