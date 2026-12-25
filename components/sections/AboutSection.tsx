@@ -6,14 +6,14 @@ import { Card } from "@/components/ui/card";
 import { Spotlight } from "@/components/ui/spotlight";
 
 const teamAvatars = [
-  "/images/team/dr-mainak-photo.jpg",
-  "/images/team/mandipa.png",
-  "/images/team/nikhil.jpg",
-  "/images/team/sk%20md%20hasnat.png",
-  "/images/team/ancy.png",
-  "/images/team/karimulla.jpg",
-  "/images/team/Anoushka%20Chatterjee%20-%20Project%20Student.jpg",
-  "/images/team/rohan-kumar-jena.jpg",
+  "/images/team/dr-mainak-photo.webp",
+  "/images/team/mandipa.webp",
+  "/images/team/nikhil.webp",
+  "/images/team/sk%20md%20hasnat.webp",
+  "/images/team/ancy.webp",
+  "/images/team/karimulla.webp",
+  "/images/team/Anoushka%20Chatterjee%20-%20Project%20Student.webp",
+  "/images/team/rohan-kumar-jena.webp",
 ];
 
 export function AboutSection() {
@@ -94,9 +94,10 @@ export function AboutSection() {
             <div className="flex items-end gap-4 pt-6">
               <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-[var(--surface)]">
                 <Image
-                  src="/images/lab/6-wheel-rover.jpg"
+                  src="/images/lab/6-wheel-rover.webp"
                   alt="Lab rover hardware"
                   fill
+                  loading="lazy"
                   className="object-cover"
                   sizes="80px"
                 />
@@ -115,9 +116,10 @@ export function AboutSection() {
           {/* Card 4: Atmospheric Collaborators Card */}
           <Card className="lumora-card relative overflow-hidden flex flex-col justify-between border-0 bg-[#242427] p-6 text-white shadow-none min-h-[240px]">
             <Image
-              src="/images/lab/partners-drone.jpg"
+              src="/images/lab/partners-drone.webp"
               alt="VGNet Lab drone and partner hardware"
               fill
+              loading="lazy"
               className="object-cover opacity-60"
               sizes="(max-width: 1024px) 100vw, 350px"
             />

@@ -9,19 +9,19 @@ const fadeUpVariant = {
 };
 
 const collaborators = [
-  { src: "/images/collaborators/YNOS326121.png", alt: "YNOS" },
-  { src: "/images/collaborators/f1.png", alt: "Collaborator" },
-  { src: "/images/collaborators/prot-(2).png", alt: "Collaborator" },
-  { src: "/images/collaborators/dot.jpg", alt: "Collaborator" },
-  { src: "/images/collaborators/images.jpg", alt: "Collaborator" },
-  { src: "/images/collaborators/images (1).jpg", alt: "Collaborator" },
-  { src: "/images/collaborators/Whats-App-Image-2026-01-27-at-10-32-33-PM.jpg", alt: "Collaborator" },
+  { src: "/images/collaborators/YNOS326121.webp", alt: "YNOS" },
+  { src: "/images/collaborators/f1.webp", alt: "Collaborator" },
+  { src: "/images/collaborators/prot-(2).webp", alt: "Collaborator" },
+  { src: "/images/collaborators/dot.webp", alt: "Collaborator" },
+  { src: "/images/collaborators/images.webp", alt: "Collaborator" },
+  { src: "/images/collaborators/images (1).webp", alt: "Collaborator" },
+  { src: "/images/collaborators/Whats-App-Image-2026-01-27-at-10-32-33-PM.webp", alt: "Collaborator" },
 ];
 
 export default function Collaborators() {
   return (
     <div className="flex flex-col min-h-screen pb-24 bg-white dark:bg-zinc-950">
-      <section className="relative h-[36vh] flex items-center justify-center overflow-hidden bg-neutral-50 dark:bg-zinc-900">
+      <section className="relative min-h-[28vh] sm:h-[36vh] flex items-center justify-center overflow-hidden bg-neutral-50 dark:bg-zinc-900 px-4">
         <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

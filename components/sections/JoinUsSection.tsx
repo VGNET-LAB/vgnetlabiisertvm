@@ -79,9 +79,9 @@ export function JoinUsSection() {
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-2">
                   {[
-                    "/images/team/dr-mainak-photo.jpg",
-                    "/images/team/rohan-kumar-jena.jpg",
-                    "/images/team/Anoushka%20Chatterjee%20-%20Project%20Student.jpg",
+                    "/images/team/dr-mainak-photo.webp",
+                    "/images/team/rohan-kumar-jena.webp",
+                    "/images/team/Anoushka%20Chatterjee%20-%20Project%20Student.webp",
                   ].map((src, i) => (
                     <div
                       key={i}

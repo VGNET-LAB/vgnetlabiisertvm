@@ -26,7 +26,7 @@ export function Header() {
         <div className="flex items-center justify-between gap-2 sm:gap-4">
           <div className="pointer-events-auto flex-1 min-w-0 flex items-center">
             <PillNav
-              logo="/images/vgnet-logo.png"
+              logo="/images/vgnet-logo.webp"
               logoAlt="VGNet Lab"
               logoHref="/"
               items={navItems}

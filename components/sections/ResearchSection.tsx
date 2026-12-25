@@ -24,8 +24,8 @@ const researchAreas: ResearchArea[] = [
       "Designing privacy-preserving federated, gossip-assisted, and split learning frameworks that train reliably across non-IID data and heterogeneous edge devices without centralizing raw data.",
     tags: ["Federated Learning", "Non-IID Optimization", "Gossip Protocols"],
     images: [
-      { src: "/images/lab/lab-photo-1.jpg", label: "Distributed nodes" },
-      { src: "/images/lab/lab-photo-2.jpg", label: "Collaborative setup" },
+      { src: "/images/lab/lab-photo-1.webp", label: "Distributed nodes" },
+      { src: "/images/lab/lab-photo-2.webp", label: "Collaborative setup" },
     ],
   },
   {
@@ -36,8 +36,8 @@ const researchAreas: ResearchArea[] = [
       "Building low-latency inference pipelines across Cloud, Fog, and Edge tiers — deploying real-time intelligence on Raspberry Pi, ESP32, and field-ready embedded hardware.",
     tags: ["Edge-Cloud Continuum", "TinyML", "On-Device Inference"],
     images: [
-      { src: "/images/raspberry-pi.png", label: "Raspberry Pi edge node" },
-      { src: "/images/esp32.png", label: "ESP32 sensor node" },
+      { src: "/images/raspberry-pi.webp", label: "Raspberry Pi edge node" },
+      { src: "/images/esp32.webp", label: "ESP32 sensor node" },
     ],
   },
   {
@@ -48,8 +48,8 @@ const researchAreas: ResearchArea[] = [
       "Architecting 6G-assisted edge networks, integrated sensing and communication (ISAC), and resilient IoT orchestration for latency-critical and rural deployments.",
     tags: ["6G Edge", "ISAC", "IoT Orchestration"],
     images: [
-      { src: "/images/research/communication-network.jpg", label: "6G communication network" },
-      { src: "/images/lab/lab-photo-3.jpg", label: "Network testbed" },
+      { src: "/images/research/communication-network.webp", label: "6G communication network" },
+      { src: "/images/lab/lab-photo-3.webp", label: "Network testbed" },
     ],
   },
   {
@@ -60,8 +60,8 @@ const researchAreas: ResearchArea[] = [
       "Securing distributed learning and IoMT ecosystems through cryptographic aggregation, intrusion detection, and Byzantine-resilient model updates.",
     tags: ["Secure Aggregation", "Cryptography", "Intrusion Detection"],
     images: [
-      { src: "/images/lab/lab-photo-4.jpg", label: "Security audit" },
-      { src: "/images/lab/lab-photo-5.jpg", label: "Edge verification" },
+      { src: "/images/lab/lab-photo-4.webp", label: "Security audit" },
+      { src: "/images/lab/lab-photo-5.webp", label: "Edge verification" },
     ],
   },
   {
@@ -72,8 +72,8 @@ const researchAreas: ResearchArea[] = [
       "Compressing deep architectures via quantization, pruning, and self-knowledge distillation so high-accuracy vision and sensor models run on milliwatt-class hardware.",
     tags: ["Quantization", "Knowledge Distillation", "Model Compression"],
     images: [
-      { src: "/images/esp32.png", label: "MCU deployment" },
-      { src: "/images/raspberry-pi.png", label: "Edge inference" },
+      { src: "/images/esp32.webp", label: "MCU deployment" },
+      { src: "/images/raspberry-pi.webp", label: "Edge inference" },
     ],
   },
   {
@@ -84,7 +84,7 @@ const researchAreas: ResearchArea[] = [
       "Developing self-adaptive federated algorithms and autonomous robotic agents that continuously adapt to shifting environments in agriculture and field robotics.",
     tags: ["Autonomous Rovers", "Self-Adaptive FL", "Field Robotics"],
     images: [
-      { src: "/images/lab/6-wheel-rover.jpg", label: "6-wheel rover" },
+      { src: "/images/lab/6-wheel-rover.webp", label: "6-wheel rover" },
       { src: "/images/drone.avif", label: "Aerial autonomy" },
     ],
   },
@@ -96,8 +96,8 @@ const researchAreas: ResearchArea[] = [
       "Applying few-shot learning, terrain mapping, and semantic segmentation to Martian terrain satellite imagery, aerial surveillance, and clinical diagnostics.",
     tags: ["Terrain Mapping", "Martian Terrain", "Semantic Segmentation"],
     images: [
-      { src: "/images/research/martian-segmentation.jpg", label: "Martian terrain segmentation" },
-      { src: "/images/mars_rover.jpg", label: "Terrain mapping" },
+      { src: "/images/research/martian-segmentation.webp", label: "Martian terrain segmentation" },
+      { src: "/images/mars_rover.webp", label: "Terrain mapping" },
     ],
   },
 ];

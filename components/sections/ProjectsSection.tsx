@@ -24,7 +24,7 @@ const featuredProjects: FeaturedProject[] = [
     desc: "Autonomous agricultural rovers for precision irrigation management in rural fields using decentralized federated learning.",
     funder: "DBT",
     year: "2025",
-    image: "/images/lab/rural-agrifed-rover.jpg",
+    image: "/images/lab/rural-agrifed-rover.webp",
     tags: ["Autonomous Rover", "Federated Learning", "Edge AI"],
   },
   {
@@ -32,7 +32,7 @@ const featuredProjects: FeaturedProject[] = [
     desc: "Robust and collaborative fog-aided federated learning framework for enhanced resiliency of real-time edge applications.",
     funder: "IISER TVM",
     year: "2024",
-    image: "/images/lab/lab-photo-1.jpg",
+    image: "/images/lab/lab-photo-1.webp",
     tags: ["Fog Computing", "Decentralized AI", "Resiliency"],
   },
   {
@@ -40,7 +40,7 @@ const featuredProjects: FeaturedProject[] = [
     desc: "Wearable-sensor health monitoring and contagious disease detection using quantized lightweight models at the edge.",
     funder: "DBT",
     year: "2025",
-    image: "/images/esp32.png",
+    image: "/images/esp32.webp",
     tags: ["TinyML", "Wearable IoT", "Lightweight Models"],
   },
   {
@@ -48,7 +48,7 @@ const featuredProjects: FeaturedProject[] = [
     desc: "AI for integrated sensing, secured communication, and decentralized federated learning in 6G-enabled edge networks.",
     funder: "DoT India",
     year: "2024",
-    image: "/images/lab/lab-photo-3.jpg",
+    image: "/images/lab/lab-photo-3.webp",
     tags: ["6G Networks", "ISAC", "Security"],
   },
   {
@@ -64,7 +64,7 @@ const featuredProjects: FeaturedProject[] = [
     desc: "Few-shot learning and semantic segmentation of Martian surface satellite imagery for planetary terrain mapping.",
     funder: "ISRO",
     year: "2024",
-    image: "/images/research/martian-segmentation.jpg",
+    image: "/images/research/martian-segmentation.webp",
     tags: ["Segmentation", "Space Data", "Few-Shot Learning"],
   },
 ];

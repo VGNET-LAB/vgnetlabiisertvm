@@ -21,7 +21,7 @@ export default function Home() {
       <FadeContent effect="mist" duration={0.75} ease="power2.out" stagger={0.05} threshold={0.1}>
         <ResearchSection />
       </FadeContent>
-      <ParallaxComponent image="/images/mars_rover.jpg" />
+      <ParallaxComponent image="/images/mars_rover.webp" />
       <FadeContent effect="mist" duration={0.75} ease="power2.out" stagger={0.05} threshold={0.1}>
         <ProjectsSection />
       </FadeContent>

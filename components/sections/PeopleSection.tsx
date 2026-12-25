@@ -31,16 +31,16 @@ const interns: Member[] = [
 ];
 
 const labPhotos = [
-  { id: "1", img: "/images/lab/0.jpg", url: "#people", height: 420 },
-  { id: "2", img: "/images/lab/6-wheel-rover.jpg", url: "#projects", height: 520 },
-  { id: "3", img: "/images/lab/lab-photo-1.jpg", url: "#people", height: 600 },
-  { id: "4", img: "/images/lab/lab-photo-2.jpg", url: "#people", height: 450 },
-  { id: "5", img: "/images/lab/lab-photo-3.jpg", url: "#people", height: 540 },
-  { id: "6", img: "/images/lab/lab-photo-4.jpg", url: "#people", height: 400 },
-  { id: "7", img: "/images/lab/lab-photo-5.jpg", url: "#people", height: 500 },
-  { id: "8", img: "/images/lab/6-wheel-rover-2.jpeg", url: "#projects", height: 480 },
-  { id: "9", img: "/images/lab/aqi.jpeg", url: "#projects", height: 460 },
-  { id: "10", img: "/images/lab/autonomous-car.jpeg", url: "#projects", height: 500 },
+  { id: "1", img: "/images/lab/0.webp", url: "#people", height: 420 },
+  { id: "2", img: "/images/lab/6-wheel-rover.webp", url: "#projects", height: 520 },
+  { id: "3", img: "/images/lab/lab-photo-1.webp", url: "#people", height: 600 },
+  { id: "4", img: "/images/lab/lab-photo-2.webp", url: "#people", height: 450 },
+  { id: "5", img: "/images/lab/lab-photo-3.webp", url: "#people", height: 540 },
+  { id: "6", img: "/images/lab/lab-photo-4.webp", url: "#people", height: 400 },
+  { id: "7", img: "/images/lab/lab-photo-5.webp", url: "#people", height: 500 },
+  { id: "8", img: "/images/lab/6-wheel-rover-2.webp", url: "#projects", height: 480 },
+  { id: "9", img: "/images/lab/aqi.webp", url: "#projects", height: 460 },
+  { id: "10", img: "/images/lab/autonomous-car.webp", url: "#projects", height: 500 },
 ];
 
 function initials(name: string) {
